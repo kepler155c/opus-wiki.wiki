@@ -2,13 +2,39 @@
 The util API adds many commonly used functions to speed up development.
 
 ## util.tryTimed
-* **Syntax:** `util.tryTimed(_number_ timeout, _function_ f, ...)`
-* **Returns:** `f(...)` on success, _nil_ on failure
+* **Syntax:** `util.tryTimed(number timeout, function f, ...)`
+* **Returns:** `f(...)` on success, `nil` on failure
 
 Runs `f(...)` until returning a result, or fails after `timeout`.
 
 ## util.tryTimes
-* **Syntax:** `util.tryTimes(_number_ attempts, _function_ f, ...)`
-* **Returns:** `f(...)` on success, _nil_ on failure
+* **Syntax:** `util.tryTimes(number attempts, function f, ...)`
+* **Returns:** `f(...)` on success, `nil` on failure
 
 Runs `f(...)` until returning a result, or fails after running `attempts` times.
+
+## util.throttle
+* **Syntax:** `util.throttle(function f)`
+* **Returns:** _nil_
+
+Prevents "too long without yielding" errors with large unyielding loops. Can be supplied a custom function to be run will being throttled.
+
+**Example:**
+```
+local function alert()
+  print("Please wait until Forge for Minecraft 1.13 comes out.")
+end
+
+while not util.checkMinecraftVersion('1.13') do
+  util.throttle(alert)
+end
+```
+
+## util.tostring
+* **Syntax:** `util.tostring(string pattern, ...)`
+* **Returns:** `string`
+
+Runs exactly like `string.format`, but allows any data type to be supplied.
+
+
+
