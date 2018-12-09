@@ -1,3 +1,5 @@
+DOCUMENTATION HERE: http://www.computercraft.info/forums2/index.php?/topic/28884-coroutine-and-event-manager/
+
 
 A combined coroutine manager and event callback handler.
 
