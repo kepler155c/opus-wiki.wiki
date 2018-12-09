@@ -42,10 +42,43 @@ end
 ```
 
 ### util.tostring
-* **Syntax:** `util.tostring(string pattern, ...)`
+* **Syntax:** `util.tostring(any pattern, ...)`
 * **Returns:** `string`
 
-Runs exactly like `string.format`, but allows any data type to be supplied.
+Returns the supplied arguments as strings. If `pattern` is `string`, it works exactly as `string.format`. If `pattern` is `table`,  
+
+**Example:**
+```
+s = util.tostring('%
 
 ### util.print
 * **Syntax:** `util.print(string pattern, ...)`
+* **Returns:** `nil`
+
+Prints the result of `util.tostring(pattern, ..)` to the terminal
+
+### util.getVersion
+* **Syntax:** `util.getVersion()`
+* **Returns** `number`
+
+Returns the current Computercraft version.
+
+### util.getMinecraftVersion
+* **Syntax:** `util.getMinecraftVersion()`
+* **Returns:** `string`
+
+Returns the current Minecraft version Computercraft is being ran on.
+
+### util.checkMinecraftVersion
+* **Syntax:** `util.checkMinecraftVersion(string minVersion)`
+* **Returns:** `boolean`
+
+Returns `true` if the current Minecraft version meets the minimum version specified.
+
+### util.round
+* **Syntax:** `util.round(`_`number`_` num, number idp)`
+* **Returns:** `number
+
+Rounds `num` to the nearest decimal place from the decimal point specified by `idp`. If `idp` is `0` or `nil`, it rounds `num` to the nearest integer.
+
+**Example:**
