@@ -39,4 +39,4 @@ returns true if socket is connected, nil otherwise
 socket:close()  
 terminate a connection  
 
-
+the socket.connected flag can be checked at anytime to determine connection status
