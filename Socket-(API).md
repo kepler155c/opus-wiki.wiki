@@ -1,16 +1,3 @@
-
-
-socket:read(timeout)  
-
-returns data or nil on timeout or disconnected
-
-socket:write(data)  
-write data to a socket  
-returns true if socket is connected, nil otherwise
-
-socket:close()  
-terminate a connection  
-
 Socket.connect(host, port)  
 returns socket if successful
 returns false, msg if unsuccessful
@@ -21,10 +8,11 @@ if not socket then
   error(msg)
 end
 socket:write(..)
+```
 
 Socket.server(port)
 returns socket, msg
-```
+
 example:  
 ```
 while true do
@@ -35,3 +23,20 @@ while true do
 	end)
 end
 ```
+
+
+socket:read(timeout)  
+returns data or nil on timeout or disconnected
+
+if timeout is not passed, the function will not return until a message is received
+
+
+socket:write(data)  
+write data to a socket  
+returns true if socket is connected, nil otherwise
+
+
+socket:close()  
+terminate a connection  
+
+
