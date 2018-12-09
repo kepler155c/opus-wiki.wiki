@@ -11,8 +11,11 @@ local util = require('util')
 --Rest of code here
 ```
 
+## Contents
+* [[util.tryTimed|util-trytimed]]
+
 ## Methods
-### util.tryTimed
+### [util.tryTimed](util-trytimed)
 * **Syntax:** `util.tryTimed(number timeout, function f, ...)`
 * **Returns:** `f(...)` on success, `nil` on failure
 
