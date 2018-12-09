@@ -152,3 +152,9 @@ print(util.round(-1337.43276))
 * **Returns:** `number`
 
 Returns a random floating point integer between `min` and `max`. If `min` is `nil`, it defaults to `0`. If `max` is `nil`, it defaults to `1`.
+
+### util.clear
+* **Syntax:** `util.clear(table t)`
+* **Returns:** `nil`
+
+Sets all values in `t` to `nil`.
