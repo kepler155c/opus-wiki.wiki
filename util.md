@@ -94,6 +94,17 @@ Returns `true` if the current Minecraft version meets the minimum version specif
 * **Syntax:** `util.round(number num, number idp)`
 * **Returns:** `number
 
-Rounds `num` to the nearest decimal place from the decimal point specified by `idp`. If `idp` is `0` or `nil`, it rounds `num` to the nearest integer.
+Rounds `num` to the nearest decimal place from the decimal point specified by `idp`. If `idp` is positive, it will start rounding to the right of the decimal point. If `idp` is negative, it will start rounding to the left of the decimal point. If `idp` is `0` or `nil`, it rounds `num` to the nearest integer.
 
 **Example:**
+```
+print(util.round(math.pi, 2))
+print(util.round(123456789, -6))
+print(util.round(1337.43276))
+
+--[[Output:
+3.14
+123000000
+1337
+]]--
+```
