@@ -12,7 +12,7 @@ local util = require('util')
 ```
 
 ## Contents
-* [util.tryTimed](#util-trytimed)
+* [util.tryTimed](#util.trytimed)
 
 ## Methods
 ### util.tryTimed
