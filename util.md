@@ -45,11 +45,26 @@ end
 * **Syntax:** `util.tostring(any pattern, ...)`
 * **Returns:** `string`
 
-Returns the supplied arguments as strings. If `pattern` is `string`, it works exactly as `string.format`. If `pattern` is `table`,  
+Returns the supplied arguments as strings. If `pattern` is `string`, it works exactly as `string.format`. If `pattern` is `table`, it will print a list of keys and values in a human-readable format. If any other type, it will return `tostring(pattern)`.
 
 **Example:**
 ```
-s = util.tostring('%
+local t = {name = 'A Table', id = 1, exists = true, sub = {5, 6, 7}}
+print(util.string('%d %s', 5, 'hello')..'\n')
+print(util.string(t)..'\n')
+print(util.string(-5))
+
+--[[Output:
+5 hello
+
+name: A Table
+id: 1
+exists: true
+sub: table: 3
+
+-5
+]]--
+```
 
 ### util.print
 * **Syntax:** `util.print(string pattern, ...)`
@@ -76,7 +91,7 @@ Returns the current Minecraft version Computercraft is being ran on.
 Returns `true` if the current Minecraft version meets the minimum version specified.
 
 ### util.round
-* **Syntax:** `util.round(`_`number`_` num, number idp)`
+* **Syntax:** `util.round(number num, number idp)`
 * **Returns:** `number
 
 Rounds `num` to the nearest decimal place from the decimal point specified by `idp`. If `idp` is `0` or `nil`, it rounds `num` to the nearest integer.
