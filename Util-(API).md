@@ -1,3 +1,5 @@
+The Util API adds many commonly used functions to speed up development.
+
 # Importing
 ```
 _G.requireInjector()
