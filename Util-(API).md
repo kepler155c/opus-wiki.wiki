@@ -1,7 +1,4 @@
-# Util (API)
-The Util API adds many commonly used functions to speed up development.
-
-## Importing
+# Importing
 ```
 _G.requireInjector()
 local Util = require('util')
@@ -9,7 +6,7 @@ local Util = require('util')
 --Rest of code here
 ```
 
-## Contents
+# Contents
 * [Util.tryTimed](#UtiltryTimed)
 * [Util.tryTimes](#UtiltryTimes)
 * [Util.throttle](#Utilthrottle)
@@ -54,20 +51,20 @@ local Util = require('util')
 * [Util.loadUrl](#UtilloadUrl)
 * [Util.toBytes](#UtiltoBytes)
 
-## Methods
-### Util.tryTimed
+# Methods
+## Util.tryTimed
 * **Syntax:** `Util.tryTimed(number timeout, function f, ...)`
 * **Returns:** `any`
 
 Runs `f(...)` until returning a result, or fails after `timeout`.
 
-### Util.tryTimes
+## Util.tryTimes
 * **Syntax:** `Util.tryTimes(number attempts, function f, ...)`
 * **Returns:** `f(...)` on success, `nil` on failure
 
 Runs `f(...)` until returning a result, or fails after running `attempts` times.
 
-### Util.throttle
+## Util.throttle
 * **Syntax:** `Util.throttle(function f)`
 * **Returns:** `function`
 
@@ -87,7 +84,7 @@ end
 print("Minecraft Forge 1.13 has come out.")
 ```
 
-### Util.tostring
+## Util.tostring
 * **Syntax:** `Util.tostring(any pattern, ...)`
 * **Returns:** `string`
 
@@ -112,31 +109,31 @@ sub: table: 3
 ]]--
 ```
 
-### Util.print
+## Util.print
 * **Syntax:** `Util.print(string pattern, ...)`
 * **Returns:** `nil`
 
 Prints the result of `Util.tostring(pattern, ...)` to the terminal.
 
-### Util.getVersion
+## Util.getVersion
 * **Syntax:** `Util.getVersion()`
 * **Returns** `number`
 
 Returns the current Computercraft version.
 
-### Util.getMinecraftVersion
+## Util.getMinecraftVersion
 * **Syntax:** `Util.getMinecraftVersion()`
 * **Returns:** `string`
 
 Returns the current Minecraft version Computercraft is being ran on.
 
-### Util.checkMinecraftVersion
+## Util.checkMinecraftVersion
 * **Syntax:** `Util.checkMinecraftVersion(string minVersion)`
 * **Returns:** `boolean`
 
 Returns `true` if the current Minecraft version meets the minimum version specified.
 
-### Util.signum
+## Util.signum
 * **Syntax:** `Util.signum(number num)`
 * **Returns:** `number`
 
@@ -155,7 +152,7 @@ print(Util.signum(0))
 ]]--
 ```
 
-### Util.clamp
+## Util.clamp
 * **Syntax:** `Util.clamp(number lo, number n, number hi)`
 * **Returns:** `number`
 
@@ -174,7 +171,7 @@ print(Util.clamp(-1, 0.5, 1))
 ]]--
 ```
 
-### Util.round
+## Util.round
 * **Syntax:** `Util.round(number num, number idp)`
 * **Returns:** `number`
 
@@ -193,7 +190,7 @@ print(Util.round(-1337.43276))
 ]]--
 ```
 
-### Util.randomFloat
+## Util.randomFloat
 * **Syntax:** `Util.randomFloat([number max[, number min]])`
 * **Returns:** `number`
 
@@ -201,37 +198,37 @@ Returns a random floating point integer between `min` and `max`. If `min` is `ni
 
 **Example:**
 
-### Util.clear
+## Util.clear
 * **Syntax:** `Util.clear(table t)`
 * **Returns:** `nil`
 
 Sets all values in `t` to `nil`.
 
-### Util.empty
+## Util.empty
 * **Syntax:** `Util.empty(table t)`
 * **Returns:** `boolean`
 
 Returns true if `t` is empty.
 
-### Util.keys
+## Util.keys
 * **Syntax:** `Util.keys(table t)`
 * **Returns:** `table`
 
 Returns a numerically-indexed table containing keys in `t`.
 
-### Util.merge
+## Util.merge
 * **Syntax:** `Util.merge(table t1, table t2)`
 * **Returns:** `table`
 
 Merges `t2` into `t1`. Any values of type `table` will be shallow copied. Any overlapping keys in `t1` will be overwritten with `t2`. Returns `t1`.
 
-### Util.deepMerge
+## Util.deepMerge
 * **Syntax:** `Util.deepMerge(table t1, table t2)`
 * **Returns:** `nil`
 
 Merges `t2` into `t1`. Any values of type `table` will deep copied. Any overlapping keys in `t1` will be overwritten with `t2`.
 
-### Util.prune
+## Util.prune
 * **Syntax:** `Util.prune(table t, function f)`
 * **Returns:** `table`
 
@@ -262,7 +259,7 @@ sub: table: 3
 ]]--
 ```
 
-### Util.transpose
+## Util.transpose
 * **Syntax:** `Util.transpose(table t)`
 * **Returns:** `table`
 
@@ -280,61 +277,61 @@ A Table: name
 ]]--
 ```
 
-### Util.contains
+## Util.contains
 * **Syntax:** `Util.contains(table t, any value)`
 * **Returns:** `any`
 
 Returns the first key in `t` that contains `value`, or `nil` if none found.
 
-### Util.find
+## Util.find
 * **Syntax:** `Util.find(table t, any key, any value)`
 * **Returns:** `any` value, `any` name
 
 Finds the first key-value pair in a table in `t`, or returns `nil` if none found. This function expects all values in `t` to be tables.
 
-### Util.findAll
+## Util.findAll
 * **Syntax:** `Util.findAll(table t, any key, any value)`
 * **Returns:** `table`
 
 Finds all key-value pairs in all tables in `t`, or returns `nil` if none found. This function expects all values in `t` to be tables.
 
-### Util.shallowCopy
+## Util.shallowCopy
 * **Syntax:** `Util.shallowCopy(table t)`
 * **Returns:** `table`
 
 Returns a shallow copy of `t`.
 
-### Util.deepCopy
+## Util.deepCopy
 * **Syntax:** `Util.deepCopy(table t)`
 * **Return:** `table`
 
 Returns a deep copy of `t`.
 
-### Util.filterInplace
+## Util.filterInplace
 * **Syntax:** `Util.filterInplace(table t, function predicate)`
 * **Returns:** `table`
 
 Filters values from `t`. Intended for numerically-indexed tables. Returns the overwritten table.
 
-### Util.filter
+## Util.filter
 * **Syntax:** `Util.filter(table t, function predicate)`
 * **Returns:** `table`
 
 Filters values from `t`. Intended for numerically-indexed tables. Preserves `t` and returns an overwritten copy.
 
-### Util.size
+## Util.size
 * **Syntax:** `Util.size(table t)`
 * **Returns:** `number`
 
 Returns the number of keys in `t`.
 
-### Util.removeByValue
+## Util.removeByValue
 * **Syntax:** `Util.removeByValue(table t, any value)`
 * **Returns:** `nil`
 
 Removes the first value found in `t`.
 
-### Util.rpairs
+## Util.rpairs
 * **Syntax:** `Util.rpairs(table t)`
 * **Returns:** `function` iterator
 
@@ -356,43 +353,43 @@ end
 ]]--
 ```
 
-### Util.spairs
+## Util.spairs
 * **Syntax:** `Util.spairs(table t, function comp)`
 * **Returns:** `function` iterator
 
 Returns an iterator that iterates over the numerically-indexed elements of `t` in `table.sort(Util.keys(t), comp)` order (See [table.sort](http://www.lua.org/manual/5.1/manual.html#pdf-table.sort).
 
-### Util.first
+## Util.first
 * **Syntax:** `Util.first(table t[, function comp])`
 * **Returns:** `any` key, `any` value
 
 Returns the first key and value of `t`. If `comp` is supplied, then it will return the first key and value of the sorted keys using [table.sort](http://www.lua.org/manual/5.1/manual.html#pdf-table.sort).
 
-### Util.readFile
+## Util.readFile
 * **Syntax:** `Util.readFile(string path)`
 * **Returns:** `string`
 
 Reads the entire file in text mode and returns the contents. Errors if the file does not exist.
 
-### Util.writeFile
+## Util.writeFile
 * **Syntax:** `Util.writeFile(string path, string data)`
 * **Returns:** `nil`
 
 Writes `data` in text mode to the file located at `path`. Errors if file cannot be opened.
 
-### Util.readLines
+## Util.readLines
 * **Syntax:** `Util.readLines(string path)`
 * **Returns:** `table`
 
 Returns a table of lines read from the file located at `path` in text mode. Errors if file cannot be opened.
 
-### Util.writeLines
+## Util.writeLines
 * **Syntax:** `Util.writeLines(string path, table lines)
 * **Returns:** `nil`
 
 Writes all lines contained in `lines` to the file located at `path` in text mode. Errors if file cannot be opened.
 
-### Util.readTable
+## Util.readTable
 * **Syntax:** `Util.readTable(string path)`
 * **Returns:** `table`
 
@@ -420,43 +417,43 @@ sane: false
 ]]--
 ```
 
-### Util.writeTable
+## Util.writeTable
 * **Syntax:** `Util.writeTable(string path, table data)`
 * **Returns:** `nil`
 
 Writes the entire serialized table `data` to the file located at `path`. Errors if file cannot be opened.
 
-### Util.loadTable
+## Util.loadTable
 * **Syntax:** `Util.loadTable(string path)`
 * **Returns:** `table`
 
 Like [Util.readTable](#UtilreadTable) but allows for types that would normally error from [textutils.unserialize](http://www.computercraft.info/wiki/Textutils.unserialize).
 
-### Util.httpGet
+## Util.httpGet
 * **Syntax:** `Util.httpGet(string url, string headers)`
 * **Returns:** `string`
 
 Reads the entire response from `http.get(string url, string headers)`. See [http.get](http://www.computercraft.info/wiki/Http.get).
 
-### Util.download
+## Util.download
 * **Syntax:** `Util.download(string url, string path)`
 * **Returns:** `nil`
 
 Downloads the contents of `url` and writes to file located in `path`.
 
-### Util.loadUrl
+## Util.loadUrl
 * **Syntax:** `Util.loadUrl(string url, table env)`
 * **Returns:** `function`
 
 The [loadfile](https://www.lua.org/manual/5.1/manual.html#pdf-loadfile) equivalent over HTTP.
 
-### Util.runUrl
+## Util.runUrl
 * **Syntax:** `Util.loadUrl(table env, string url, ...)`
 * **Returns:** `any`
 
 The [os.run](http://www.computercraft.info/wiki/Os.run) equivalent over HTTP.
 
-### Util.toBytes
+## Util.toBytes
 * **Syntax:** `Util.toBytes(number bytes)`
 * **Returns:** `string`
 
