@@ -454,7 +454,7 @@ The [loadfile](https://www.lua.org/manual/5.1/manual.html#pdf-loadfile) equivale
 * **Syntax:** `Util.loadUrl(table env, string url, ...)`
 * **Returns:** `any`
 
-The [os.run](http://www.computercraft.info/wiki/Os.run] equivalent over HTTP.
+The [os.run](http://www.computercraft.info/wiki/Os.run) equivalent over HTTP.
 
 ### Util.toBytes
 * **Syntax:** `Util.toBytes(number bytes)`
