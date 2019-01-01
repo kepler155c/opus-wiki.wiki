@@ -431,6 +431,25 @@ Writes the entire serialized table `data` to the file located at `path`. Errors 
 
 Like [Util.readTable](#UtilreadTable) but allows for types that would normally error from [textutils.unserialize](http://www.computercraft.info/wiki/Textutils.unserialize).
 
+**Example:***
+```
+--[[data.tbl
+{
+	["myColor"] = colors.green,
+	["square"] = function(n) return n * n end
+}
+]]--
+
+local data = Util.loadTable("data.tbl")
+print(data.myColor)
+print(data.square(5))
+
+--[[Output:
+8192
+25
+]]--
+```	
+
 ## Util.httpGet
 * **Syntax:** `Util.httpGet(string url, string headers)`
 * **Returns:** `string`
@@ -454,6 +473,12 @@ The [loadfile](https://www.lua.org/manual/5.1/manual.html#pdf-loadfile) equivale
 * **Returns:** `any`
 
 The [os.run](http://www.computercraft.info/wiki/Os.run) equivalent over HTTP.
+
+## Util.run
+* **Syntax:** `Util.run(table env, string path, ...)`
+* **Returns:** `any`
+
+Loads a chunk from the file located at `path`, sets the environment, and runs with the arguments specified.
 
 ## Util.toBytes
 * **Syntax:** `Util.toBytes(number bytes)`
